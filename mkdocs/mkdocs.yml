@@ -1,0 +1,51 @@
+site_name: FL Docs-as-code (MkDocs)
+site_url: https://konradkapanowski.github.io/docs-as-code-check/mkdocs/
+site_description: Separate check — Login design pack on Material for MkDocs
+repo_url: https://github.com/KonradKapanowski/docs-as-code-check
+repo_name: docs-as-code-check
+edit_uri: edit/main/mkdocs/docs/
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+  features:
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+    - content.action.edit
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight
+  - pymdownx.details
+
+nav:
+  - Home: index.md
+  - Technical Login: technical-login.md
+  - Logical Login: logical-login.md
+  - Decision Login: decision-login.md
+  - Diagrams: diagrams.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/KonradKapanowski/docs-as-code-check

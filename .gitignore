@@ -1,0 +1,17 @@
+# Python / MkDocs
+mkdocs/.venv/
+mkdocs/site/
+**/__pycache__/
+*.pyc
+
+# Node / Docusaurus
+docusaurus/node_modules/
+docusaurus/build/
+docusaurus/.docusaurus/
+docusaurus/.cache-loader/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.log
