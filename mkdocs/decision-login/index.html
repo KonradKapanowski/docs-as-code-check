@@ -1,0 +1,1340 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Separate check — Login design pack on Material for MkDocs">
+      
+      
+      
+        <link rel="canonical" href="https://konradkapanowski.github.io/docs-as-code-check/mkdocs/decision-login/">
+      
+      
+        <link rel="prev" href="../logical-login/">
+      
+      
+        <link rel="next" href="../diagrams/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Decision Login - FL Docs-as-code (MkDocs)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#decision-plan-login" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="FL Docs-as-code (MkDocs)" class="md-header__button md-logo" aria-label="FL Docs-as-code (MkDocs)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FL Docs-as-code (MkDocs)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Decision Login
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/KonradKapanowski/docs-as-code-check" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    docs-as-code-check
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="FL Docs-as-code (MkDocs)" class="md-nav__button md-logo" aria-label="FL Docs-as-code (MkDocs)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    FL Docs-as-code (MkDocs)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/KonradKapanowski/docs-as-code-check" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    docs-as-code-check
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical-login/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical Login
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../logical-login/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logical Login
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Login
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Login
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-current-flow-as-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Current flow (as-is)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-gaps-and-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Gaps and risks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-options-business-choices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Options (business choices)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Options (business choices)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#effort-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Effort scale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-d1-login-failure-messaging-unknown-email-vs-bad-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision D1 — Login failure messaging (unknown email vs bad password)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-d2-inactive-suspended-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision D2 — Inactive / suspended accounts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-d3-faq-link-under-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision D3 — FAQ link under login
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-d4-post-login-redirect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision D4 — Post-login redirect
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-proposed-target-flow-to-be-if-defaults-accepted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Proposed target flow (to-be if defaults accepted)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-delivery-plan-modifiable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Delivery plan (modifiable)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Delivery plan (modifiable)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#out-of-scope-for-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out of scope for now
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-success-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Success criteria
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-open-questions-for-business" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Open questions for business
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-change-log-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Change log (decisions)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagrams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-current-flow-as-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Current flow (as-is)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-gaps-and-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Gaps and risks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-options-business-choices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Options (business choices)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Options (business choices)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#effort-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Effort scale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-d1-login-failure-messaging-unknown-email-vs-bad-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision D1 — Login failure messaging (unknown email vs bad password)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-d2-inactive-suspended-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision D2 — Inactive / suspended accounts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-d3-faq-link-under-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision D3 — FAQ link under login
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-d4-post-login-redirect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision D4 — Post-login redirect
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-proposed-target-flow-to-be-if-defaults-accepted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Proposed target flow (to-be if defaults accepted)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-delivery-plan-modifiable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Delivery plan (modifiable)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Delivery plan (modifiable)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#out-of-scope-for-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out of scope for now
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-success-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Success criteria
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-open-questions-for-business" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Open questions for business
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-change-log-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Change log (decisions)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/KonradKapanowski/docs-as-code-check/edit/main/mkdocs/docs/decision-login.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="decision-plan-login">Decision plan: Login<a class="headerlink" href="#decision-plan-login" title="Permanent link">&para;</a></h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status</td>
+<td>Draft for business review</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>2026-12-01</td>
+</tr>
+<tr>
+<td>Feature</td>
+<td>Login (+ forgot password + set new password)</td>
+</tr>
+<tr>
+<td>Based on</td>
+<td><a href="../logical-login/">[Logical Design] Login / Forgot / Reset</a>, <a href="../technical-login/">[Technical Design] Login / Forgot / Reset</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-current-flow-as-is">1. Current flow (as-is)<a class="headerlink" href="#1-current-flow-as-is" title="Permanent link">&para;</a></h2>
+<p>Guest opens <code>/login</code> → validates email/password client-side → <code>POST /public/signin</code> → on success stores JWT + slim user and goes to <code>/</code>. Failures show toasts (often English API text). <strong>Reset password</strong> opens a modal → <code>POST /public/forgot-password</code> → generic anti-enumeration success (or 429 / send-failed). Email link hits <code>/reset-password?token=</code> → <code>POST /public/reset-password</code> → back to login (missing/invalid token collapses to generic error).</p>
+<pre class="mermaid"><code>graph TD
+  A[Entry login page] --&gt; B{Client validation}
+  B --&gt;|fail| V[Inline field errors]
+  B --&gt;|ok| C[POST public signin]
+  C --&gt;|200| H[Store JWT then home]
+  C --&gt;|4xx| T[Toast error]
+  A --&gt; R[Reset password modal]
+  R --&gt; F[POST forgot-password]
+  F --&gt;|200| S[Anti-enumeration success]
+  F --&gt;|429| W[Wait or retry]
+  E[Email link] --&gt; P[Reset password page with token]
+  P --&gt;|missing token| X[Error then back to login]
+  P --&gt;|valid form| RP[POST reset-password]
+  RP --&gt;|200| L[Back to login]</code></pre>
+<h2 id="2-gaps-and-risks">2. Gaps and risks<a class="headerlink" href="#2-gaps-and-risks" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Gap</th>
+<th>Evidence</th>
+<th>Proposed solution</th>
+<th>Needs business input?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>High</td>
+<td>FAQs under form → <code>#</code></td>
+<td>LoginForm <code>TextAnchor href="#"</code></td>
+<td>Point to real FAQ URL (same as header)</td>
+<td>Yes (which URL)</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>High</td>
+<td>404 vs 401 reveals email existence</td>
+<td>BE SigninValidator + FE mapping</td>
+<td>Single “invalid credentials” for unknown/wrong</td>
+<td>Yes (security vs support)</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>High</td>
+<td>Inactive/suspended = toast, no path</td>
+<td>BE 403 + FE fallback</td>
+<td>Dedicated copy + activation/support CTA</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>High</td>
+<td>PL UI + EN API/fallback errors</td>
+<td>authService fallbacks</td>
+<td><code>errorCode</code> → i18n map (signin/forgot/reset)</td>
+<td>Soft yes for copy</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>Medium</td>
+<td>Reset modal off design system</td>
+<td>raw inputs / <code>red-*</code></td>
+<td>TextField / Button / semantic-error</td>
+<td>No</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>Medium</td>
+<td>Token errors collapsed</td>
+<td>ResetPasswordPage</td>
+<td>Distinct expired / used / invalid messages</td>
+<td>Soft yes for copy</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>Low</td>
+<td>No post-login return URL</td>
+<td>always <code>/</code></td>
+<td>Safe allowlisted <code>redirect</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>G8</td>
+<td>Low</td>
+<td>Login Zod missing max 50; show/hide aria EN-only</td>
+<td>loginSchema + LoginForm</td>
+<td>Align FE max + i18n aria</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-options-business-choices">3. Options (business choices)<a class="headerlink" href="#3-options-business-choices" title="Permanent link">&para;</a></h2>
+<h3 id="effort-scale">Effort scale<a class="headerlink" href="#effort-scale" title="Permanent link">&para;</a></h3>
+<p>Rough relative cost for eng (not calendar commitments):</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th>Typical size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>—</strong></td>
+<td>No build work / keep as-is</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>S</strong></td>
+<td>Small</td>
+<td>~0.5–2 days (copy, href, thin FE change)</td>
+</tr>
+<tr>
+<td><strong>M</strong></td>
+<td>Medium</td>
+<td>~3–5 days (FE+BE or several touchpoints)</td>
+</tr>
+<tr>
+<td><strong>L</strong></td>
+<td>Large</td>
+<td>~1–2+ weeks (new product path, BE+FE+process)</td>
+</tr>
+<tr>
+<td><strong>S–M</strong></td>
+<td>Small-to-medium</td>
+<td>Depends on copy/process readiness</td>
+</tr>
+</tbody>
+</table>
+<h3 id="decision-d1-login-failure-messaging-unknown-email-vs-bad-password">Decision D1 — Login failure messaging (unknown email vs bad password)<a class="headerlink" href="#decision-d1-login-failure-messaging-unknown-email-vs-bad-password" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Pros</th>
+<th>Cons</th>
+<th>Effort</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A — keep 404 vs 401</td>
+<td>Clearer for support (“user missing”)</td>
+<td>Enumeration risk</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>B — unify to one message (FE+BE)</td>
+<td>Better security UX</td>
+<td>Slightly harder support debug</td>
+<td>M</td>
+<td>★ default</td>
+</tr>
+<tr>
+<td>C — unify in UI only (still 404/401 on wire)</td>
+<td>Fast FE change</td>
+<td>Enumeration still via status</td>
+<td>S</td>
+<td>interim only</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Default recommendation:</strong> B (FE+BE).<br />
+<strong>Blocked until:</strong> security/product sign-off on D1.</p>
+<h3 id="decision-d2-inactive-suspended-accounts">Decision D2 — Inactive / suspended accounts<a class="headerlink" href="#decision-d2-inactive-suspended-accounts" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Pros</th>
+<th>Cons</th>
+<th>Effort</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A — toast only (as-is)</td>
+<td>No work</td>
+<td>User stuck</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>B — distinct copy + mailto/support</td>
+<td>Clear next step</td>
+<td>Needs support process</td>
+<td>S</td>
+<td>★ if no self-serve</td>
+</tr>
+<tr>
+<td>C — resend activation from login</td>
+<td>Best UX</td>
+<td>Needs product/BE</td>
+<td>L</td>
+<td>if activation exists</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Default recommendation:</strong> B now; evaluate C if activation email already exists.<br />
+<strong>Blocked until:</strong> confirm whether activation product exists.</p>
+<h3 id="decision-d3-faq-link-under-login">Decision D3 — FAQ link under login<a class="headerlink" href="#decision-d3-faq-link-under-login" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Pros</th>
+<th>Cons</th>
+<th>Effort</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A — remove line</td>
+<td>No dead link</td>
+<td>Less help</td>
+<td>S</td>
+<td></td>
+</tr>
+<tr>
+<td>B — same target as header FAQ</td>
+<td>Consistent</td>
+<td>—</td>
+<td>S</td>
+<td>★</td>
+</tr>
+<tr>
+<td>C — deep-link help article</td>
+<td>Better</td>
+<td>Needs URL</td>
+<td>S</td>
+<td>if content ready</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Default recommendation:</strong> B.<br />
+<strong>Blocked until:</strong> not blocked (header FAQ URL already known in app).</p>
+<h3 id="decision-d4-post-login-redirect">Decision D4 — Post-login redirect<a class="headerlink" href="#decision-d4-post-login-redirect" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Pros</th>
+<th>Cons</th>
+<th>Effort</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A — always home (as-is)</td>
+<td>Simple/safe</td>
+<td>Deep links lose context</td>
+<td>—</td>
+<td>★ until needed</td>
+</tr>
+<tr>
+<td>B — allowlisted <code>?redirect=</code></td>
+<td>Better return UX</td>
+<td>Must prevent open redirect</td>
+<td>M</td>
+<td>when deep links demanded</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Default recommendation:</strong> A for now; revisit when protected deep links matter.<br />
+<strong>Blocked until:</strong> not blocked for A.</p>
+<h2 id="4-proposed-target-flow-to-be-if-defaults-accepted">4. Proposed target flow (to-be if defaults accepted)<a class="headerlink" href="#4-proposed-target-flow-to-be-if-defaults-accepted" title="Permanent link">&para;</a></h2>
+<p>Same happy path for sign-in, forgot, and set-new-password. Differences if ★ defaults are accepted:</p>
+<ul>
+<li>Unknown email and wrong password → <strong>one</strong> localized credentials error (D1=B).</li>
+<li>Inactive / suspended → dedicated localized panel with support/activation next step (D2=B or C).</li>
+<li>FAQ under the form works (D3=B).</li>
+<li>Forgot modal and reset page use shared form kit; reset-token failures explain expired vs used vs invalid when BE exposes codes (G5/G6).</li>
+<li>All user-facing signin/forgot/reset outcomes use PL/EN i18n via <code>errorCode</code> (G4).</li>
+<li>Post-login stays on <code>/</code> unless product later chooses D4=B.</li>
+</ul>
+<pre class="mermaid"><code>graph TD
+  A[Login] --&gt; B{Valid client}
+  B --&gt;|no| V[Localized field errors]
+  B --&gt;|yes| C[Signin]
+  C --&gt;|ok| H[Home or safe redirect]
+  C --&gt;|bad credentials unified| T[Localized credentials error]
+  C --&gt;|inactive or suspended| N[Localized next-step panel]
+  A --&gt; R[Forgot modal]
+  R --&gt; F[Forgot API]
+  F --&gt;|ok or unknown email| S[Anti-enumeration success]
+  E[Email link] --&gt; P[Set new password]
+  P --&gt;|token problem| X[Distinct expired or used or invalid]
+  P --&gt;|ok| L[Back to login]</code></pre>
+<h2 id="5-delivery-plan-modifiable">5. Delivery plan (modifiable)<a class="headerlink" href="#5-delivery-plan-modifiable" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Work package</th>
+<th>Depends on decisions</th>
+<th>Effort</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Fix FAQs href (+ optional remove if no URL)</td>
+<td>D3</td>
+<td>S</td>
+<td>No dead end</td>
+</tr>
+<tr>
+<td>2</td>
+<td>i18n map for signin/forgot/reset <code>errorCode</code>s</td>
+<td>D1/D2 copy</td>
+<td>M</td>
+<td>PL-safe errors</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Unify auth failure BE+FE</td>
+<td>D1=B</td>
+<td>M</td>
+<td>No enumeration via status/message</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Inactive/suspended UX</td>
+<td>D2</td>
+<td>S–M</td>
+<td>Clear next step</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Reset modal/page → shared UI + semantic-error</td>
+<td>—</td>
+<td>S</td>
+<td>Consistency</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Per-token-error copy on reset page</td>
+<td>—</td>
+<td>S</td>
+<td>Better recovery</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Login Zod max password 50 + fix max i18n key + show/hide aria i18n</td>
+<td>—</td>
+<td>S</td>
+<td>Align FE/BE + a11y</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Optional safe redirect</td>
+<td>D4=B</td>
+<td>M</td>
+<td>Deep-link return</td>
+</tr>
+</tbody>
+</table>
+<h3 id="out-of-scope-for-now">Out of scope for now<a class="headerlink" href="#out-of-scope-for-now" title="Permanent link">&para;</a></h3>
+<ul>
+<li>SSO / social login  </li>
+<li>Admin sign-in UX  </li>
+<li>Remember-me product  </li>
+<li>Signup process (separate pack)</li>
+</ul>
+<h2 id="6-success-criteria">6. Success criteria<a class="headerlink" href="#6-success-criteria" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[ ] User-facing: every login / forgot / reset outcome in the logical process has localized copy and a recovery action where needed  </li>
+<li>[ ] Technical: FE maps every signin / forgot / reset <code>errorCode</code> (or documents an intentional collapse)  </li>
+<li>[ ] QA: logical variants + technical cases 1–9 executable as a checklist  </li>
+<li>[ ] Security: no trivial email enumeration on login (if D1=B)  </li>
+</ul>
+<h2 id="7-open-questions-for-business">7. Open questions for business<a class="headerlink" href="#7-open-questions-for-business" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>D1 — Unify unknown-email and wrong-password for members?</strong><br />
+   Today login returns <code>404</code> for unknown email and <code>401</code> for bad password (different toasts). Do we accept enumeration risk for support clarity, or unify to one credentials error on FE+BE (recommended default B)?</p>
+</li>
+<li>
+<p><strong>D2 — INACTIVE / SUSPENDED next step?</strong><br />
+   Today members get a toast and stop. Is the intended path support-only (mailto / process), or self-serve resend activation from the login screen if activation email already exists?</p>
+</li>
+<li>
+<p><strong>D3 — Canonical FAQ URL under login?</strong><br />
+   Confirm the login footer FAQ should use the same target as the marketing header FAQ (recommended default B).</p>
+</li>
+<li>
+<p><strong>D4 — Return-to-URL after login this quarter?</strong><br />
+   Today success always lands on <code>/</code>. Do we need allowlisted <code>?redirect=</code> for deep links soon, or keep always-home until product asks?</p>
+</li>
+</ol>
+<h2 id="8-change-log-decisions">8. Change log (decisions)<a class="headerlink" href="#8-change-log-decisions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Decision</th>
+<th>Chosen option</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-01</td>
+<td>—</td>
+<td>—</td>
+<td>Draft opened; ★ defaults proposed, not yet signed off</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/KonradKapanowski/docs-as-code-check" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "content.code.copy", "content.action.edit", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

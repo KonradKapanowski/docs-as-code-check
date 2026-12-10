@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkdocusaurus=self.webpackChunkdocusaurus||[]).push([["9452"],{5146(u,s,r){r.r(s),r.d(s,{default:()=>a});var e=r(4848),t=r(6347);function a(){return(0,e.jsx)(t.rd,{to:"/intro"})}}}]);
