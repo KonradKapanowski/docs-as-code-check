@@ -30,12 +30,17 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: docusaurus/package-lock.json
 
       - name: Build Docusaurus
         working-directory: docusaurus
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: |
-          npm install
+          npm install -g npm@10.9.2
+          npm ci --no-fund --no-audit
           npm run build
           mkdir -p ../_site/docusaurus
           cp -R build/* ../_site/docusaurus/
