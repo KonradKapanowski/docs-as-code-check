@@ -31,13 +31,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
-          cache-dependency-path: docusaurus/package-lock.json
 
       - name: Build Docusaurus
+        working-directory: docusaurus
         run: |
-          cd docusaurus
-          npm ci
+          npm install
           npm run build
           mkdir -p ../_site/docusaurus
           cp -R build/* ../_site/docusaurus/
