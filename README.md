@@ -24,11 +24,13 @@ npm start      # http://localhost:3000/docs-as-code-check/docusaurus/
 
 ## GitHub Pages
 
-After push, Actions builds both sites:
+Live preview (branch `gh-pages`; PAT lacked `workflow` scope so Actions file is `pages.yml.disabled`):
 
-- Hub: `https://konradkapanowski.github.io/docs-as-code-check/`
-- MkDocs: `…/docs-as-code-check/mkdocs/`
-- Docusaurus: `…/docs-as-code-check/docusaurus/`
+- Hub: https://konradkapanowski.github.io/docs-as-code-check/
+- MkDocs: https://konradkapanowski.github.io/docs-as-code-check/mkdocs/
+- Docusaurus: https://konradkapanowski.github.io/docs-as-code-check/docusaurus/
+
+Source: https://github.com/KonradKapanowski/docs-as-code-check
 
 ## What this check is for
 
