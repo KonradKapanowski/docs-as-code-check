@@ -9,16 +9,15 @@ Sample content = Login design pack inspired by FL (standalone copy only).
 
 ## What each tool is
 
-| | **MkDocs + Material** | **Docusaurus** |
-|---|---|---|
-| Stack | Python, Jinja templates | Node, React, MDX |
-| Source | `.md` + `mkdocs.yml` nav | `.md` / `.mdx` + sidebar config |
-| Local preview | `mkdocs serve` | `npm start` |
-| Output | Static HTML | Static HTML (SSR build) |
-| Hosting | Any static host / GH Pages | Same + first-class `docusaurus deploy` |
-| Diagrams | Mermaid via `pymdownx.superfences` | Mermaid via `@docusaurus/theme-mermaid` |
-| Extras | Admonitions, tabs, search, versioning plugins | Versioning, i18n, blog, React components in docs |
-| License / cost | Free OSS (Material has commercial extras; **Material EOL May 2027 → Zensical**) | Free OSS (Meta) |
+| | **MkDocs + Material** | **Zensical** | **Docusaurus** |
+|---|---|---|---|
+| Stack | Python, Jinja | Python + Rust (same-team Material successor) | Node, React, MDX |
+| Source | `.md` + `mkdocs.yml` | Same `mkdocs.yml` (optional later `zensical.toml`) | `.md` / `.mdx` + sidebar |
+| Local preview | `mkdocs serve` | `zensical serve` | `npm start` |
+| Output | Static HTML | Static HTML | Static HTML |
+| Hosting | Any static / GH Pages | Same (no `gh-deploy`; use CI) | Same + `docusaurus deploy` |
+| Diagrams | Mermaid via pymdownx | Same Mermaid fences | `@docusaurus/theme-mermaid` |
+| Notes | **EOL ~May 2027** | Long-term path; `variant: classic` ≈ Material look | Heavier; MDX/React widgets |
 
 ---
 
@@ -29,6 +28,7 @@ Sample content = Login design pack inspired by FL (standalone copy only).
 3. **Published** — this repo’s Actions builds both demos to GitHub Pages:
    - Hub: `/docs-as-code-check/`
    - MkDocs: `/docs-as-code-check/mkdocs/`
+   - Zensical: `/docs-as-code-check/zensical/`
    - Docusaurus: `/docs-as-code-check/docusaurus/`
 
 ---
@@ -61,10 +61,15 @@ For a **code factory**: PR review is usually enough. If PMs need “comment on t
 
 **MkDocs Material**
 
-- Faster to stand up for pure docs.
+- Faster to stand up for pure docs; good baseline in this sandbox.
 - Config is one YAML file; nav is explicit.
-- Very good for engineering handbooks living in `/docs` of a monorepo.
-- Watch Material → **Zensical** migration before May 2027.
+- Maintenance only → plan move to Zensical before May 2027.
+
+**Zensical**
+
+- Same content/config shape; `zensical build` instead of `mkdocs build`.
+- `theme.variant: classic` keeps Material-like UI.
+- Preferred long-term for Python docs-as-code in this check (demo lives **alongside** MkDocs, not as a replace-in-place yet).
 
 **Docusaurus**
 
@@ -75,7 +80,7 @@ For a **code factory**: PR review is usually enough. If PMs need “comment on t
 **Practical recommendation for FL-style design packs**
 
 - Keep packs as Markdown **in the product repo** (or a `docs` repo linked by submodule/subtree).
-- Use **MkDocs Material (or Zensical)** for the published site unless you already standardize on Node and want MDX.
+- Prefer **Zensical** for new Python docs sites; keep MkDocs only while comparing.
 - Use **wiki** (Docmost/Wiki.js) only where non-dev collaboration / inline comments / personal spaces matter more than git history.
 
 ---
@@ -85,6 +90,9 @@ For a **code factory**: PR review is usually enough. If PMs need “comment on t
 ```bash
 # MkDocs
 cd mkdocs && source .venv/bin/activate && mkdocs serve
+
+# Zensical
+cd zensical && source .venv/bin/activate && zensical serve
 
 # Docusaurus
 cd docusaurus && npm start

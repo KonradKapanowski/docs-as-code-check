@@ -1,6 +1,8 @@
-# Python / MkDocs
+# Python / MkDocs / Zensical
 mkdocs/.venv/
 mkdocs/site/
+zensical/.venv/
+zensical/site/
 **/__pycache__/
 *.pyc
 
