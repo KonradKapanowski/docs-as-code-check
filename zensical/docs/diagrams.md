@@ -1,3 +1,7 @@
+---
+comments: true
+---
+
 # Diagrams demo (Mermaid)
 
 ## Auth lifecycle

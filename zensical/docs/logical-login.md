@@ -1,3 +1,7 @@
+---
+comments: true
+---
+
 # [Logical design][Web app] Login
 
 | Field | Value |

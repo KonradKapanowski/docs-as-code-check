@@ -1,0 +1,46 @@
+{% if page.meta.comments %}
+  <h2 id="__comments">Comments (Giscus)</h2>
+  <p style="opacity:.8;font-size:.9em">
+    Powered by <strong>Giscus</strong> — GitHub Discussions on
+    <code>KonradKapanowski/docs-as-code-check</code>. Sign in with GitHub to comment.
+  </p>
+  <script src="https://giscus.app/client.js"
+          data-repo="KonradKapanowski/docs-as-code-check"
+          data-repo-id="R_kgDOWOKE1Q"
+          data-category="Announcements"
+          data-category-id="DIC_kwDOWOKE1c4DNa9n"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="preferred_color_scheme"
+          data-lang="en"
+          crossorigin="anonymous"
+          async>
+  </script>
+  <script>
+    var giscus = document.querySelector("script[src*=giscus]");
+    var palette = __md_get("__palette");
+    if (palette && typeof palette.color === "object" && giscus) {
+      var theme = palette.color.scheme === "slate" ? "transparent_dark" : "light";
+      giscus.setAttribute("data-theme", theme);
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      var ref = document.querySelector("[data-md-component=palette]");
+      if (!ref) return;
+      ref.addEventListener("change", function () {
+        var palette = __md_get("__palette");
+        if (!(palette && typeof palette.color === "object")) return;
+        var theme = palette.color.scheme === "slate" ? "transparent_dark" : "light";
+        var frame = document.querySelector(".giscus-frame");
+        if (frame) {
+          frame.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: theme } } },
+            "https://giscus.app"
+          );
+        }
+      });
+    });
+  </script>
+{% endif %}

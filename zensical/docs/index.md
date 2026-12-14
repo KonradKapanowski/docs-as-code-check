@@ -1,3 +1,7 @@
+---
+comments: true
+---
+
 # Docs-as-code check — Zensical
 
 Sample **Login design pack** rendered with **Zensical** (successor to Material for MkDocs).
@@ -10,6 +14,11 @@ Same Markdown as the MkDocs demo; built with `zensical build` instead of `mkdocs
 - [Logical Design — Login](logical-login.md)
 - [Decision Plan — Login](decision-login.md)
 - [Diagrams demo](diagrams.md)
+
+
+## Page comments demo
+
+This site embeds **Giscus** (GitHub Discussions) at the bottom of each page.
 
 ## Why Zensical is here
 
