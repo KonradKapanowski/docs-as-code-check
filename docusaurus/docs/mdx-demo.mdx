@@ -1,0 +1,29 @@
+---
+sidebar_label: MDX demo
+---
+
+import DemoButton from '@site/src/components/DemoButton';
+
+# MDX demo — styled React button
+
+This page is **MDX**: Markdown plus a custom React component.
+
+## Styled buttons
+
+<DemoButton href="https://konradkapanowski.github.io/docs-as-code-check/">
+  Open docs hub
+</DemoButton>
+
+<DemoButton variant="ghost" href="./intro">
+  Back to intro
+</DemoButton>
+
+## Why this matters
+
+You can drop in cards, callouts, embeds, or interactive widgets — anything React can render — while keeping normal Markdown around it.
+
+```mdx
+import DemoButton from '@site/src/components/DemoButton';
+
+<DemoButton href="/">Open docs hub</DemoButton>
+```

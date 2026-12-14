@@ -1,0 +1,37 @@
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  margin: 0.25rem 0.5rem 0.25rem 0;
+}
+
+.primary {
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.primary:hover {
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+}
+
+.ghost {
+  color: var(--ifm-color-primary);
+  background: transparent;
+  border: 1.5px solid var(--ifm-color-primary);
+}
+
+.ghost:hover {
+  text-decoration: none;
+  background: color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);
+}
