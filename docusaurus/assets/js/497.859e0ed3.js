@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkdocusaurus=self.webpackChunkdocusaurus||[]).push([["497"],{3192(e,u,s){s.d(u,{createArchitectureServices:()=>c.S});var c=s(4549);s(184)}}]);
