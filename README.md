@@ -45,3 +45,12 @@ Source: https://github.com/KonradKapanowski/docs-as-code-check
 Separate from the wiki evaluation (Outline / Docmost / Wiki.js).  
 Focus: docs next to code, AI-friendly Markdown, Mermaid diagrams, static hosting on GitHub, review via PRs, optional comments via Giscus/Utterances.  
 Zensical sits **alongside** MkDocs so you can compare before Material EOL (~May 2027).
+
+## GitHub Wiki (design packs)
+
+Same Login / Signup design packs as the GitLab `fl-backend-app` wiki live under [`wiki/`](./wiki/) in this repo (source files).
+
+After the GitHub Wiki is initialized once (Repo → Wiki → Create first page), the same tree can be pushed to `docs-as-code-check.wiki.git`.
+
+- Local files: `wiki/Home.md`, `wiki/design/...`
+
