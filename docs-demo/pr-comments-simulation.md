@@ -38,3 +38,13 @@ flowchart LR
 „Doprecyzuj, że wtyczka działa tylko w przeglądarce reviewera — nie zmienia API GitHuba.”
 
 Agent potem odczyta ten komentarz przez API i poprawi docs.
+
+## Uwaga po review (doprecyzowanie)
+
+Wtyczka **Markdown PR Comments / Rich Diff**:
+
+1. działa **tylko w przeglądarce** osoby robiącej review (Chrome/Edge/Firefox),
+2. **nie zmienia API GitHuba** — zostawia zwykłe *Pull Request review comments*,
+3. agent i tak czyta feedback przez GitHub API / `gh`, np.  
+   `gh api repos/OWNER/REPO/pulls/5/comments`.
+
